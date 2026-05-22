@@ -1,0 +1,6 @@
+{
+  "name": "TheTruncateIdea",
+  "description": "Marketing website for TheTruncateIdea, an AI-powered B2B SaaS outbound service.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

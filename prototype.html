@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OutreachOS — Pipeline & Robot</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --fern: #5A7B55;
+      --fern-dark: #3D5E38;
+      --walnut: #5A432F;
+      --walnut-dark: #3D2E1F;
+      --sand: #CCB3A5;
+      --sand-light: #E8DDD5;
+      --earth-deep: #221811;
+      --earth-cream: #FAF7F2;
+    }
+
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--earth-cream); }
+
+    /* ── Robot ── */
+    .robot-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .robot {
+      position: relative;
+      width: 220px;
+      height: 260px;
+      animation: float 3s ease-in-out infinite;
+      cursor: default;
+    }
+    .robot-head {
+      width: 140px;
+      height: 140px;
+      background: linear-gradient(145deg, #6B8B66, #4A6B45);
+      border-radius: 50%;
+      margin: 0 auto;
+      position: relative;
+      border: 3px solid rgba(255,255,255,0.15);
+      box-shadow:
+        0 20px 60px rgba(90,123,85,0.3),
+        inset 0 -4px 12px rgba(0,0,0,0.15),
+        inset 0 4px 12px rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+    .robot-head::after {
+      content: '';
+      position: absolute;
+      top: -30%;
+      left: -20%;
+      width: 80%;
+      height: 60%;
+      background: radial-gradient(ellipse, rgba(255,255,255,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .robot-eyes {
+      position: absolute;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      gap: 22px;
+    }
+    .robot-eye {
+      width: 18px;
+      height: 18px;
+      background: #1a1a1a;
+      border-radius: 50%;
+      position: relative;
+      transition: height 0.1s ease;
+    }
+    .robot-eye::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 4px;
+      width: 7px;
+      height: 7px;
+      background: radial-gradient(circle, #8fdf8f, #5AB55A);
+      border-radius: 50%;
+      filter: blur(1px);
+      opacity: 0.9;
+    }
+    /* Blink */
+    .robot.blinking .robot-eye { height: 2px; border-radius: 2px; }
+    .robot.blinking .robot-eye::after { opacity: 0; }
+
+    /* Mouth */
+    .robot-mouth {
+      position: absolute;
+      bottom: 28%;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 3px;
+    }
+    .robot-mouth span {
+      width: 5px;
+      height: 5px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 50%;
+    }
+
+    /* Body */
+    .robot-body {
+      width: 100px;
+      height: 70px;
+      background: linear-gradient(180deg, #4A6B45, #3D5E38);
+      border-radius: 30px 30px 18px 18px;
+      margin: -10px auto 0;
+      border: 2px solid rgba(255,255,255,0.08);
+      position: relative;
+      box-shadow: inset 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .robot-body::before {
+      content: '';
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 4px;
+      background: rgba(90,123,85,0.5);
+      border-radius: 2px;
+      box-shadow: 0 8px 0 rgba(90,123,85,0.5);
+    }
+    /* Antenna */
+    .robot-antenna {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 18px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 2px;
+    }
+    .robot-antenna::after {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: -4px;
+      width: 12px;
+      height: 12px;
+      background: #5AB55A;
+      border-radius: 50%;
+      filter: blur(2px);
+      animation: glow 2s ease-in-out infinite;
+    }
+    /* Arms */
+    .robot-arm {
+      position: absolute;
+      width: 14px;
+      height: 50px;
+      background: linear-gradient(180deg, #4A6B45, #3D5E38);
+      border-radius: 8px;
+      top: 10px;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .robot-arm.left { left: -10px; transform: rotate(10deg); }
+    .robot-arm.right { right: -10px; transform: rotate(-10deg); }
+    /* Ears */
+    .robot-ear {
+      position: absolute;
+      top: 50%;
+      width: 12px;
+      height: 24px;
+      background: linear-gradient(180deg, #4A6B45, #3D5E38);
+      border-radius: 4px;
+      transform: translateY(-50%);
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .robot-ear.left { left: -8px; }
+    .robot-ear.right { right: -8px; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes glow {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* ── Emote Bubble ── */
+    .emote-bubble {
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      color: var(--walnut-dark);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(90,67,47,0.12);
+      border: 1px solid rgba(204,179,165,0.3);
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .emote-bubble.show { opacity: 1; }
+    .emote-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      background: white;
+      border-right: 1px solid rgba(204,179,165,0.3);
+      border-bottom: 1px solid rgba(204,179,165,0.3);
+      transform: translateX(-50%) rotate(45deg);
+    }
+
+    /* ── Pipeline Track ── */
+    .pipeline-track {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      position: relative;
+      gap: 0;
+    }
+    .pipeline-track::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 5%;
+      right: 5%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--fern), var(--sand), var(--walnut));
+      z-index: 0;
+    }
+    .pipeline-node {
+      flex: 1;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      padding: 0 6px;
+    }
+    .pipeline-node:hover { transform: translateY(-4px); }
+
+    .pipeline-node-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: white;
+      border: 2px solid var(--sand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      font-size: 28px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(90,67,47,0.08);
+      position: relative;
+    }
+    .pipeline-node:hover .pipeline-node-icon {
+      border-color: var(--fern);
+      box-shadow: 0 0 0 4px rgba(90,123,85,0.15), 0 8px 24px rgba(90,123,85,0.15);
+      transform: scale(1.05);
+    }
+    .pipeline-node.active .pipeline-node-icon {
+      border-color: var(--fern);
+      box-shadow: 0 0 0 4px rgba(90,123,85,0.15), 0 8px 24px rgba(90,123,85,0.15);
+    }
+    .pipeline-node-number {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 24px;
+      height: 24px;
+      background: var(--walnut);
+      color: white;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid white;
+    }
+    .pipeline-node-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--walnut-dark);
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+      transition: color 0.3s ease;
+    }
+    .pipeline-node:hover .pipeline-node-label { color: var(--fern-dark); }
+    .pipeline-node-live {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--fern);
+      opacity: 0.7;
+      transition: opacity 0.3s ease;
+    }
+    .pipeline-node:hover .pipeline-node-live { opacity: 1; }
+
+    /* ── Hero full bleed ── */
+    .hero-section {
+      background: linear-gradient(180deg, #FAF7F2 0%, #F0EAE4 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 50%;
+      height: 80%;
+      background: radial-gradient(ellipse, rgba(90,123,85,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-section::after {
+      content: '';
+      position: absolute;
+      bottom: -10%;
+      left: -10%;
+      width: 40%;
+      height: 40%;
+      background: radial-gradient(ellipse, rgba(204,179,165,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* ── Glow Dot on Pipeline section header ── */
+    .glow-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--fern);
+      border-radius: 50%;
+      animation: glow 2s ease-in-out infinite;
+      margin-right: 6px;
+    }
+
+    @media (max-width: 768px) {
+      .pipeline-track {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .pipeline-track::before { display: none; }
+      .pipeline-node { display: flex; align-items: center; gap: 12px; text-align: left; }
+      .pipeline-node-icon { margin: 0; width: 56px; height: 56px; font-size: 20px; flex-shrink: 0; }
+      .pipeline-node-number { width: 20px; height: 20px; font-size: 9px; top: -2px; right: -2px; }
+      .robot { width: 160px; height: 200px; }
+      .robot-head { width: 100px; height: 100px; }
+      .robot-eyes { gap: 14px; }
+      .robot-eye { width: 14px; height: 14px; }
+      .robot-eye::after { width: 5px; height: 5px; top: 2px; left: 3px; }
+      .robot-body { width: 72px; height: 50px; }
+      .robot-arm { width: 10px; height: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero-section w-full">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 min-h-[90vh] lg:min-h-[85vh] items-center">
+
+      <!-- Left: Text -->
+      <div class="lg:col-span-6 py-16 lg:py-24">
+        <div class="inline-flex items-center rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-widest bg-[#5A7B55]/10 text-[#3D5E38] mb-6 border border-[#5A7B55]/20 backdrop-blur-sm">
+          <svg class="w-3.5 h-3.5 mr-2 text-[#5A7B55]" viewBox="0 0 24 24" fill="currentColor"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          AI That Books Meetings
+        </div>
+
+        <h1 class="text-5xl md:text-7xl lg:text-[80px] font-extrabold tracking-tight text-[#3D2E1F] leading-[1.05]">
+          OutreachOS
+        </h1>
+
+        <p class="text-2xl md:text-3xl font-semibold text-[#5A432F]/50 tracking-tight mt-4 mb-6">
+          Your pipeline runs itself. <span class="text-[#5A7B55] italic font-serif">You just close.</span>
+        </p>
+
+        <p class="text-[#5A432F]/60 text-lg leading-relaxed max-w-xl font-medium">
+          Our AI finds your ideal prospects, writes personalized outreach, and books meetings on your calendar. We manage the whole system — you just show up and close.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-start gap-4 pt-8">
+          <a href="#" class="group w-full sm:w-auto inline-flex justify-center items-center px-8 py-4 text-base font-bold rounded-2xl text-white bg-[#5A432F] hover:bg-[#3D2E1F] transition-all duration-300 shadow-[0_8px_24px_rgba(90,67,47,0.2)] hover:shadow-[0_20px_40px_rgba(90,67,47,0.25)]">
+            See the pipeline in action
+            <svg class="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#" class="w-full sm:w-auto inline-flex justify-center items-center px-8 py-4 text-base font-bold rounded-2xl text-[#5A432F] bg-white border border-[#CCB3A5]/50 hover:border-[#5A432F] hover:bg-[#E8DDD5]/20 transition-all duration-300 shadow-sm">
+            Talk to us
+          </a>
+        </div>
+
+        <div class="flex items-center justify-start gap-6 pt-6 text-xs font-medium text-[#5A432F]/40">
+          <span class="flex items-center gap-1.5"><svg class="w-3 h-3 text-[#5A7B55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> We do the work</span>
+          <span class="flex items-center gap-1.5"><svg class="w-3 h-3 text-[#5A7B55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> AI-managed outreach</span>
+          <span class="flex items-center gap-1.5"><svg class="w-3 h-3 text-[#5A7B55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Month-to-month</span>
+        </div>
+      </div>
+
+      <!-- Right: Robot -->
+      <div class="lg:col-span-6 flex items-center justify-center py-16 lg:py-24">
+        <div class="robot-wrapper" id="robotWrapper">
+          <div class="robot" id="robot">
+            <div class="emote-bubble" id="emoteBubble">🤖 Online</div>
+            <div class="robot-head">
+              <div class="robot-ear left"></div>
+              <div class="robot-ear right"></div>
+              <div class="robot-eyes">
+                <div class="robot-eye"></div>
+                <div class="robot-eye"></div>
+              </div>
+              <div class="robot-mouth">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="robot-antenna"></div>
+            <div class="robot-body">
+              <div class="robot-arm left"></div>
+              <div class="robot-arm right"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PIPELINE ═══════════════ -->
+<section class="w-full py-20 bg-[#E8DDD5]/30 border-t border-[#CCB3A5]/20">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8">
+    <div class="text-center mb-14 max-w-2xl mx-auto">
+      <span class="text-xs font-bold uppercase tracking-widest bg-[#5A7B55]/10 text-[#3D5E38] px-4 py-1.5 rounded-full border border-[#5A7B55]/20 inline-flex items-center">
+        <span class="glow-dot"></span> The Pipeline
+      </span>
+      <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-[#3D2E1F] mt-6 mb-4">From prospect to booked meeting.</h2>
+      <p class="text-[#5A432F]/70 text-lg font-medium">Four stages. Every step runs on our end — you just see the results on your calendar.</p>
+    </div>
+
+    <div class="pipeline-track" id="pipelineTrack">
+      <!-- Node 1 -->
+      <div class="pipeline-node" data-emote="🔍 Intent detected!" data-index="0">
+        <div class="pipeline-node-icon">
+          🔍
+          <span class="pipeline-node-number">1</span>
+        </div>
+        <div class="pipeline-node-label">Find prospects</div>
+        <div class="pipeline-node-live" id="live0">3 leads found today</div>
+      </div>
+
+      <!-- Node 2 -->
+      <div class="pipeline-node" data-emote="✍️ Personalized" data-index="1">
+        <div class="pipeline-node-icon">
+          💬
+          <span class="pipeline-node-number">2</span>
+        </div>
+        <div class="pipeline-node-label">Start conversations</div>
+        <div class="pipeline-node-live" id="live1">2 replies today</div>
+      </div>
+
+      <!-- Node 3 -->
+      <div class="pipeline-node" data-emote="📧 No ghosting" data-index="2">
+        <div class="pipeline-node-icon">
+          📧
+          <span class="pipeline-node-number">3</span>
+        </div>
+        <div class="pipeline-node-label">Follow up with emails</div>
+        <div class="pipeline-node-live" id="live2">5 sequences active</div>
+      </div>
+
+      <!-- Node 4 -->
+      <div class="pipeline-node" data-emote="🎉 Meeting booked" data-index="3">
+        <div class="pipeline-node-icon">
+          📅
+          <span class="pipeline-node-number">4</span>
+        </div>
+        <div class="pipeline-node-label">Booked meetings</div>
+        <div class="pipeline-node-live" id="live3">3 meetings this week</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function() {
+    const robot     = document.getElementById('robot');
+    const emoteBub  = document.getElementById('emoteBubble');
+    const nodes     = document.querySelectorAll('.pipeline-node');
+    let blinkTimer, blinkInterval;
+    let emoteTimeout = null;
+
+    // ── Blink every 3s ──
+    function doBlink() {
+      robot.classList.add('blinking');
+      clearTimeout(blinkTimer);
+      blinkTimer = setTimeout(() => robot.classList.remove('blinking'), 120);
+    }
+    blinkInterval = setInterval(doBlink, 3000);
+
+    // ── Emote ──
+    function showEmote(text) {
+      emoteBub.textContent = text;
+      emoteBub.classList.add('show');
+      clearTimeout(emoteTimeout);
+      emoteTimeout = setTimeout(() => emoteBub.classList.remove('show'), 1500);
+    }
+
+    function hideEmote() {
+      clearTimeout(emoteTimeout);
+      emoteBub.classList.remove('show');
+    }
+
+    // ── Node hover ──
+    nodes.forEach(node => {
+      node.addEventListener('mouseenter', function() {
+        const emote = this.getAttribute('data-emote');
+        if (emote) showEmote(emote);
+        this.classList.add('active');
+      });
+      node.addEventListener('mouseleave', function() {
+        hideEmote();
+        this.classList.remove('active');
+      });
+    });
+
+    // ── Random idle emotes every 12s ──
+    const idleEmotes = ['🤖 Processing...', '⚡ Scanning leads', '📊 Optimizing sequences', '✅ Ready'];
+    let idleInt = setInterval(() => {
+      if (!emoteBub.classList.contains('show')) {
+        showEmote(idleEmotes[Math.floor(Math.random() * idleEmotes.length)]);
+      }
+    }, 12000);
+
+    // ── Live data simulation ──
+    function randomBetween(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    setInterval(() => {
+      const liveEls = document.querySelectorAll('.pipeline-node-live');
+      const texts = [
+        `${randomBetween(1,8)} leads found today`,
+        `${randomBetween(0,5)} replies today`,
+        `${randomBetween(2,8)} sequences active`,
+        `${randomBetween(1,6)} meetings this week`,
+      ];
+      liveEls.forEach((el, i) => { el.textContent = texts[i]; });
+    }, 6000);
+  })();
+</script>
+
+</body>
+</html>

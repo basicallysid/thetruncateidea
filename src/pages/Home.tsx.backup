@@ -1,0 +1,520 @@
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { ArrowRight, Bot, Target, Zap, Rocket, CheckCircle2, X, ChevronDown } from 'lucide-react';
+import { Link } from 'react-router-dom';
+
+import LinkedInSimulator from '../components/ui-simulators/LinkedIn';
+import EmailSimulator from '../components/ui-simulators/Email';
+import CalendarSimulator from '../components/ui-simulators/Calendar';
+import SignalSimulator from '../components/ui-simulators/Signal';
+import SplineHero from '../components/ui/SplineHero';
+
+const FAQ_ITEMS = [
+  {
+    q: "How does the email domain setup work?",
+    a: "We register dedicated domains, set up SPF/DKIM/DMARC records automatically, and warm them up for 14 days before launching any campaigns to protect your brand reputation."
+  },
+  {
+    q: "Do you automate LinkedIn safely?",
+    a: "Yes, using secure browser agents that mimic human mouse movements and delays, complying fully with LinkedIn safety limits."
+  },
+  {
+    q: "Can we integrate with our HubSpot or Salesforce CRM?",
+    a: "Yes. Through n8n/webhook flows, qualified replies and booked meetings are automatically synced directly into your CRM of choice."
+  },
+  {
+    q: "Is there a long-term contract?",
+    a: "All plans are month-to-month. Cancel or pause at any time without penalty or complex exit terms."
+  },
+  {
+    q: "How is this different from buying lists and bulk emailing?",
+    a: "We don't blast generic emails. OutreachOS reads your prospect's company pages, latest news, and qualifications in real-time, then drafts extremely targeted, relevant outreach that humans actually want to reply to."
+  },
+  {
+    q: "How many meetings can I realistically expect?",
+    a: "Most clients book between 20 to 45 qualified meetings per month, depending heavily on market fit, ICP definition, and offer strength."
+  }
+];
+
+export default function Home() {
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+
+  return (
+    <div className="flex flex-col min-h-screen bg-earth-cream text-earth-deep selection:bg-walnut selection:text-earth-cream overflow-hidden">
+      {/* 1. Hero Section */}
+      <section className="relative pt-36 lg:pt-48 pb-20 lg:pb-32 bg-noise">
+        {/* Subtle organic glowing blobs */}
+        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-fern/10 rounded-full blur-3xl -z-10 pointer-events-none" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-sand/20 rounded-full blur-3xl -z-10 pointer-events-none" />
+
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center text-center lg:text-left relative">
+
+            {/* Left Column: Text & Actions */}
+            <div className="lg:col-span-7 space-y-6 relative z-30 pointer-events-auto">
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <span className="inline-flex items-center rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-widest bg-fern/10 text-fern-dark mb-6 border border-fern/20 shadow-sm backdrop-blur-sm">
+                  <Zap size={14} className="mr-2 text-fern fill-fern animate-pulse" /> Introducing OutreachOS
+                </span>
+                <h1 className="text-5xl md:text-7xl lg:text-[80px] font-extrabold tracking-tight text-walnut-dark mb-4 leading-[1.05]">
+                  OutreachOS
+                </h1>
+                <p className="text-2xl md:text-3xl font-semibold text-walnut/50 tracking-tight mb-6">
+                  The autonomous SDR for <span className="text-fern italic font-serif">high-ticket sales.</span>
+                </p>
+                <p className="text-base md:text-lg text-walnut/60 tracking-tight leading-relaxed max-w-2xl mx-auto lg:mx-0 font-medium bg-earth-cream/40 backdrop-blur-[2px] rounded-lg">
+                  We find your ideal customers, craft deeply personalized outreach, and book qualified meetings on your calendar — so you just show up and close.
+                </p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4"
+              >
+                <Link
+                  to="/demo"
+                  className="group w-full sm:w-auto inline-flex justify-center items-center px-8 py-4 text-base font-bold rounded-2xl text-white bg-walnut hover:bg-walnut-dark transition-all duration-300 hover:scale-102 hover:shadow-[0_20px_40px_rgba(90,67,47,0.25)] border border-walnut/10"
+                  id="hero-cta-demo"
+                >
+                  <span>See how it works</span>
+                  <ArrowRight size={18} className="ml-2 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+                <Link
+                  to="/contact"
+                  className="group w-full sm:w-auto inline-flex justify-center items-center px-8 py-4 text-base font-bold rounded-2xl text-walnut bg-white border border-sand/50 hover:border-walnut hover:bg-sand-light/20 transition-all duration-300 hover:scale-102 shadow-sm"
+                  id="hero-cta-sales"
+                >
+                  <span>Talk to Sales</span>
+                </Link>
+              </motion.div>
+            </div>
+
+            {/* Right Column: 3D Bot */}
+            <div className="lg:col-span-5 relative w-full h-[300px] lg:h-[500px] hidden lg:block" />
+
+          </div>
+        </div>
+
+        {/* 3D Robot (fixed, floats over page) */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          className="hidden lg:block fixed right-4 top-[18%] w-[260px] aspect-square z-40"
+        >
+          <SplineHero />
+        </motion.div>
+      </section>
+
+      {/* 2. Trusted By Logos */}
+      <section className="py-20 border-t border-sand/20 bg-white/40 backdrop-blur-sm overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-center text-xs font-bold tracking-widest text-walnut/50 uppercase mb-8">Trusted by hyper-growth B2B teams</p>
+          <div className="flex flex-wrap justify-center gap-8 md:gap-16 opacity-70">
+            {[
+              { name: "TechScale AI", logo: "⚡ TechScale" },
+              { name: "MetricsFlow", logo: "📈 MetricsFlow" },
+              { name: "CloudBase", logo: "☁️ CloudBase" },
+              { name: "GrowthLab", logo: "🧪 GrowthLab" },
+              { name: "NexusTech", logo: "🔗 NexusTech" }
+            ].map((brand, i) => (
+               <div key={i} className="flex items-center text-lg font-bold tracking-tight text-walnut/60 gap-2 hover:text-walnut transition-colors duration-300 cursor-default select-none">
+                 {brand.logo}
+               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Stats Bar */}
+      <section className="py-24 bg-sand-light/35 border-t border-sand/20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 justify-center md:grid-cols-4 gap-12 divide-y md:divide-y-0 md:divide-x divide-sand/30">
+            {[
+              { val: "30+", label: "Meetings / Month" },
+              { val: "8.4%", label: "Avg. Reply Rate" },
+              { val: "3.2%", label: "Demo Conversion" },
+              { val: "7–10d", label: "Deployment Time" }
+            ].map((stat, i) => (
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                className={`flex justify-center items-center flex-col text-center pt-8 md:pt-0 ${i !== 0 ? 'md:pl-12' : ''}`}
+              >
+                 <span className="text-5xl md:text-6xl font-extrabold tracking-tight text-walnut-dark mb-3">{stat.val}</span>
+                 <span className="text-xs font-bold text-walnut/50 uppercase tracking-widest">{stat.label}</span>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. How It Works (6 Phases) */}
+      <section className="py-32 bg-earth-cream relative overflow-hidden bg-noise">
+        <div className="absolute top-1/2 left-0 w-96 h-96 bg-sand/10 rounded-full blur-3xl -translate-x-1/2 pointer-events-none" />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center max-w-3xl mx-auto mb-20">
+            <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-walnut-dark mb-6">A Zero-Lift Operation.</h2>
+            <p className="text-xl text-walnut/70 font-medium leading-relaxed">We don't sell you a tool and leave you to figure it out. We build, manage, and optimize your entire top-of-funnel outbound system.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              { title: "Quick Setup", desc: "We set everything up from emails to the AI so you don't have to lift a finger." },
+              { title: "Finding the Right People", desc: "We find leads who are actually a good fit and looking for what you sell right now." },
+              { title: "Writing the Messages", desc: "Personalized outreach that sounds like you and actually gets replies." },
+              { title: "Multichannel Outreach", desc: "We reach out on email and LinkedIn automatically and organically." },
+              { title: "Handling Replies", desc: "Our AI handles the back-and-forth, answers simple questions, and books the meetings." },
+              { title: "You Take the Call", desc: "You just wake up, check your calendar, and talk to interested prospects." }
+            ].map((phase, idx) => (
+              <motion.div 
+                key={idx} 
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className="bg-white border border-sand/30 p-8 rounded-[32px] hover:shadow-[0_24px_48px_rgba(90,67,47,0.06)] hover:border-fern/40 hover:-translate-y-1 transition-all duration-300 relative group"
+              >
+                <div className="w-12 h-12 rounded-2xl bg-sand-light text-walnut border border-sand/20 flex items-center justify-center font-bold text-lg mb-6 shadow-sm group-hover:bg-fern group-hover:text-white group-hover:border-fern group-hover:scale-110 transition-all duration-300">
+                  {idx+1}
+                </div>
+                <h3 className="text-xl font-bold tracking-tight text-walnut-dark mb-3 group-hover:text-fern-dark transition-colors duration-300">{phase.title}</h3>
+                <p className="text-walnut/60 font-semibold leading-relaxed text-sm">{phase.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Scrollytelling Section */}
+      <section className="py-32 bg-sand-light/35 border-y border-sand/20 overflow-hidden bg-noise">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-24 max-w-3xl mx-auto">
+             <span className="text-fern text-xs font-bold uppercase tracking-widest bg-fern/10 px-4 py-1.5 rounded-full border border-fern/20">The Automation Pipeline</span>
+             <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-walnut-dark mt-4 mb-6">How It Works</h2>
+             <p className="text-xl text-walnut/70 font-medium leading-relaxed">Watch how our process smoothly moves a prospect from a target to a booked meeting.</p>
+          </div>
+          
+          <div className="space-y-36">
+             {/* Scrollytelling Item 1: Signal */}
+             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-center">
+               <motion.div 
+                 initial={{ opacity: 0, x: -32 }}
+                 whileInView={{ opacity: 1, x: 0 }}
+                 viewport={{ once: true, margin: "-100px" }}
+                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+               >
+                  <div className="mb-5 inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-walnut text-white font-bold text-xl shadow-md shadow-walnut/20">1</div>
+                  <h3 className="text-3xl font-bold tracking-tight text-walnut-dark mb-4">Finding the right people</h3>
+                  <p className="text-lg text-walnut/70 leading-relaxed font-semibold">Instead of blindly emailing huge lists, we constantly look for signals (like recent funding or job postings) to find companies that actually need your help right now.</p>
+               </motion.div>
+               <motion.div 
+                 initial={{ opacity: 0, y: 40, rotateX: 12 }}
+                 whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                 viewport={{ once: true }}
+                 transition={{ duration: 0.8, type: "spring", bounce: 0.1 }}
+                 style={{ perspective: "1200px" }}
+               >
+                 <SignalSimulator />
+               </motion.div>
+             </div>
+
+             {/* Scrollytelling Item 2: LinkedIn */}
+             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-center">
+               <motion.div 
+                 initial={{ opacity: 0, y: 40, rotateX: 12 }}
+                 whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                 viewport={{ once: true }}
+                 transition={{ duration: 0.8, type: "spring", bounce: 0.1 }}
+                 style={{ perspective: "1200px" }}
+                 className="order-2 md:order-1"
+               >
+                 <LinkedInSimulator />
+               </motion.div>
+               <motion.div 
+                 initial={{ opacity: 0, x: 32 }}
+                 whileInView={{ opacity: 1, x: 0 }}
+                 viewport={{ once: true, margin: "-100px" }}
+                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                 className="order-1 md:order-2"
+               >
+                  <div className="mb-5 inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-walnut text-white font-bold text-xl shadow-md shadow-walnut/20">2</div>
+                  <h3 className="text-3xl font-bold tracking-tight text-walnut-dark mb-4">Connecting like a human</h3>
+                  <p className="text-lg text-walnut/70 leading-relaxed font-semibold">We securely and naturally view profiles, send friendly connection requests, and chat organically on your behalf.</p>
+               </motion.div>
+             </div>
+
+             {/* Scrollytelling Item 3: Email */}
+             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-center">
+               <motion.div 
+                 initial={{ opacity: 0, x: -32 }}
+                 whileInView={{ opacity: 1, x: 0 }}
+                 viewport={{ once: true, margin: "-100px" }}
+                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+               >
+                  <div className="mb-5 inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-walnut text-white font-bold text-xl shadow-md shadow-walnut/20">3</div>
+                  <h3 className="text-3xl font-bold tracking-tight text-walnut-dark mb-4">Replying to emails intelligently</h3>
+                  <p className="text-lg text-walnut/70 leading-relaxed font-semibold">When someone replies to ask a quick question or request more information, our system drafts and sends the perfect contextual reply to keep the conversation moving.</p>
+               </motion.div>
+               <motion.div 
+                 initial={{ opacity: 0, y: 40, rotateX: 12 }}
+                 whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                 viewport={{ once: true }}
+                 transition={{ duration: 0.8, type: "spring", bounce: 0.1 }}
+                 style={{ perspective: "1200px" }}
+               >
+                 <EmailSimulator />
+               </motion.div>
+             </div>
+
+             {/* Scrollytelling Item 4: Booking */}
+             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-center">
+               <motion.div 
+                 initial={{ opacity: 0, y: 40, rotateX: 12 }}
+                 whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                 viewport={{ once: true }}
+                 transition={{ duration: 0.8, type: "spring", bounce: 0.1 }}
+                 style={{ perspective: "1200px" }}
+                 className="order-2 md:order-1"
+               >
+                 <CalendarSimulator />
+               </motion.div>
+               <motion.div 
+                 initial={{ opacity: 0, x: 32 }}
+                 whileInView={{ opacity: 1, x: 0 }}
+                 viewport={{ once: true, margin: "-100px" }}
+                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                 className="order-1 md:order-2"
+               >
+                  <div className="mb-5 inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-walnut text-white font-bold text-xl shadow-md shadow-walnut/20">4</div>
+                  <h3 className="text-3xl font-bold tracking-tight text-walnut-dark mb-4">Booking the meeting</h3>
+                  <p className="text-lg text-walnut/70 leading-relaxed font-semibold">The entire goal is getting the prospect onto your calendar. We coordinate times and get the invite sent directly.</p>
+               </motion.div>
+             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Features Grid */}
+      <section className="py-32 bg-earth-cream overflow-hidden bg-noise">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-20 max-w-3xl mx-auto">
+             <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-walnut-dark mb-6">Built for Results</h2>
+             <p className="text-xl text-walnut/70 font-medium">We built everything from the ground up to make sure your messages actually get delivered and read.</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+             {[
+               { icon: Bot, title: "Smart AI Engine", desc: "We use fine-tuned reasoning models that actually understand sales, writing natural messages that sound identical to your top-performing rep.", color: "text-fern bg-fern/10 border-fern/20" },
+               { icon: Target, title: "Safe Outbound Orchestration", desc: "Headless localized real browser routines simulate genuine user patterns, keeping your LinkedIn profiles secure and active.", color: "text-walnut bg-sand/15 border-sand/30" },
+               { icon: Rocket, title: "Guaranteed Delivery", desc: "Complete domain management with DMARC, SPF, and DKIM protocols fully handled by our delivery engineering team.", color: "text-fern bg-sand-light border-sand/20" }
+             ].map((feature, i) => (
+               <motion.div 
+                 key={i} 
+                 initial={{ opacity: 0, y: 24 }}
+                 whileInView={{ opacity: 1, y: 0 }}
+                 viewport={{ once: true }}
+                 transition={{ delay: i * 0.08, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                 className="bg-white p-10 rounded-[32px] border border-sand/30 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative group"
+               >
+                 <div className={`w-14 h-14 ${feature.color} border rounded-2xl flex items-center justify-center mb-8 shadow-sm group-hover:scale-110 transition-transform duration-300`}>
+                    <feature.icon size={26} />
+                 </div>
+                 <h3 className="text-2xl font-bold mb-4 tracking-tight text-walnut-dark">{feature.title}</h3>
+                 <p className="text-walnut/60 text-sm leading-relaxed font-semibold">{feature.desc}</p>
+               </motion.div>
+             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Comparison Accordion */}
+      <section className="py-32 bg-white/70 backdrop-blur-md border-t border-sand/20">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-20">
+             <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-walnut-dark mb-6">Why Not Standard Tools?</h2>
+             <p className="text-xl text-walnut/70 font-medium">Artisan, 11x, and others sell you another software tool to manage.<br/> We sell you a managed outcome.</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+            <motion.div 
+               initial={{ opacity: 0, x: -24 }}
+               whileInView={{ opacity: 1, x: 0 }}
+               viewport={{ once: true }}
+               transition={{ duration: 0.6 }}
+               className="p-10 bg-sand-light/40 rounded-[32px] border border-sand/30 hover:shadow-md transition-all duration-300"
+            >
+               <h3 className="text-xl font-bold text-walnut-dark mb-8 flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-red-100/70 text-red-700 flex justify-center items-center"><X size={20}/></div>
+                  Other Software Tools
+               </h3>
+               <ul className="space-y-6 text-sm font-semibold text-walnut/70">
+                 <li className="flex items-start gap-4"><span className="text-sand-dark font-extrabold">—</span> You have to train their AI models yourself</li>
+                 <li className="flex items-start gap-4"><span className="text-sand-dark font-extrabold">—</span> You manage your own email domains</li>
+                 <li className="flex items-start gap-4"><span className="text-sand-dark font-extrabold">—</span> Basic LinkedIn automation that puts your account at risk</li>
+                 <li className="flex items-start gap-4"><span className="text-sand-dark font-extrabold">—</span> You still spend hours reviewing message drafts</li>
+               </ul>
+            </motion.div>
+            
+            <motion.div 
+               initial={{ opacity: 0, x: 24 }}
+               whileInView={{ opacity: 1, x: 0 }}
+               viewport={{ once: true }}
+               transition={{ duration: 0.6 }}
+               className="p-10 bg-earth-deep rounded-[32px] border border-walnut/30 text-white shadow-2xl relative overflow-hidden"
+            >
+               <div className="absolute top-0 right-0 w-64 h-64 bg-fern/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+               <h3 className="text-xl font-bold text-white mb-8 flex items-center gap-3 relative z-10">
+                  <div className="w-10 h-10 rounded-xl bg-fern/20 text-fern flex justify-center items-center"><CheckCircle2 size={20}/></div>
+                  Our Managed Service
+               </h3>
+               <ul className="space-y-6 text-sm font-semibold text-sand-light/80 relative z-10">
+                 <li className="flex items-start gap-4"><span className="text-fern font-extrabold">—</span> Fully managed operation. Zero-lift from your team</li>
+                 <li className="flex items-start gap-4"><span className="text-fern font-extrabold">—</span> We handle all the technical setups</li>
+                 <li className="flex items-start gap-4"><span className="text-fern font-extrabold">—</span> Smart AI that actually knows how to sell</li>
+                 <li className="flex items-start gap-4 text-white"><span className="text-fern font-bold">—</span> We guarantee you will get booked meetings</li>
+               </ul>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Pricing */}
+      <section className="py-32 bg-earth-cream relative z-10 bg-noise">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-20">
+            <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-walnut-dark mb-4">Transparent Pricing.</h2>
+            <p className="text-xl text-walnut/60 font-semibold">Cancel anytime. Deployed in 7–10 days.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+             {/* Starter */}
+             <div className="bg-white rounded-[32px] p-10 border border-sand/35 shadow-sm flex flex-col hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                <h3 className="text-2xl font-bold mb-3 tracking-tight text-walnut-dark">Starter</h3>
+                <p className="text-walnut/50 text-sm font-semibold mb-8">For early-stage startups.</p>
+                <div className="text-5xl font-extrabold mb-10 tracking-tight text-walnut-dark">$1,500<span className="text-lg font-semibold text-walnut/40">/mo</span></div>
+                <ul className="space-y-4 mb-10 flex-grow">
+                   <li className="flex items-center text-sm font-semibold text-walnut/70"><CheckCircle2 size={18} className="mr-3 text-fern shrink-0"/> Up to 2,000 prospects/mo</li>
+                   <li className="flex items-center text-sm font-semibold text-walnut/70"><CheckCircle2 size={18} className="mr-3 text-fern shrink-0"/> 10 Active Domains</li>
+                   <li className="flex items-center text-sm font-semibold text-walnut/70"><CheckCircle2 size={18} className="mr-3 text-fern shrink-0"/> Email & Basic LinkedIn</li>
+                </ul>
+                <Link to="/contact" className="w-full py-4 px-4 bg-transparent border border-sand hover:border-walnut text-walnut rounded-2xl text-center font-bold transition-all shadow-sm" id="pricing-starter-cta">Get Started</Link>
+             </div>
+             
+             {/* Growth */}
+             <div className="bg-earth-deep text-white rounded-[32px] p-10 shadow-[0_30px_60px_rgba(34,24,17,0.2)] flex flex-col relative transform md:-translate-y-4 border border-walnut/40 z-20">
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-fern text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest shadow-md">Most Popular</div>
+                <h3 className="text-2xl font-bold mb-3 tracking-tight">Growth</h3>
+                <p className="text-sand-light/60 text-sm font-semibold mb-8">Scale your outbound aggressively.</p>
+                <div className="text-5xl font-extrabold mb-10 tracking-tight">$2,500<span className="text-lg font-semibold text-sand-dark">/mo</span></div>
+                <ul className="space-y-4 mb-10 flex-grow">
+                   <li className="flex items-center text-sm font-semibold text-sand-light/90"><CheckCircle2 size={18} className="mr-3 text-fern shrink-0"/> Up to 5,000 prospects/mo</li>
+                   <li className="flex items-center text-sm font-semibold text-sand-light/90"><CheckCircle2 size={18} className="mr-3 text-fern shrink-0"/> 25 Active Domains</li>
+                   <li className="flex items-center text-sm font-semibold text-sand-light/90"><CheckCircle2 size={18} className="mr-3 text-fern shrink-0"/> Real Browser LinkedIn Automation</li>
+                   <li className="flex items-center text-sm font-semibold text-sand-light/90"><CheckCircle2 size={18} className="mr-3 text-fern shrink-0"/> Priority Inbox Defense</li>
+                </ul>
+                <Link to="/contact" className="w-full py-4 px-4 bg-fern hover:bg-fern-dark text-white rounded-2xl text-center font-bold transition-all shadow-md" id="pricing-growth-cta">Start Scaling</Link>
+             </div>
+
+             {/* Enterprise */}
+             <div className="bg-white rounded-[32px] p-10 border border-sand/35 shadow-sm flex flex-col hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                <h3 className="text-2xl font-bold mb-3 tracking-tight text-walnut-dark">Enterprise</h3>
+                <p className="text-walnut/50 text-sm font-semibold mb-8">Custom limits and integrations.</p>
+                <div className="text-5xl font-extrabold mb-10 tracking-tight text-walnut-dark">Custom</div>
+                <ul className="space-y-4 mb-10 flex-grow">
+                   <li className="flex items-center text-sm font-semibold text-walnut/70"><CheckCircle2 size={18} className="mr-3 text-fern shrink-0"/> Unlimited prospects</li>
+                   <li className="flex items-center text-sm font-semibold text-walnut/70"><CheckCircle2 size={18} className="mr-3 text-fern shrink-0"/> Custom CRM Integration</li>
+                   <li className="flex items-center text-sm font-semibold text-walnut/70"><CheckCircle2 size={18} className="mr-3 text-fern shrink-0"/> Fine-tuned LLM access</li>
+                   <li className="flex items-center text-sm font-semibold text-walnut/70"><CheckCircle2 size={18} className="mr-3 text-fern shrink-0"/> Dedicated Success Manager</li>
+                </ul>
+                <Link to="/contact" className="w-full py-4 px-4 bg-transparent border border-sand hover:border-walnut text-walnut rounded-2xl text-center font-bold transition-all shadow-sm" id="pricing-enterprise-cta">Talk to Sales</Link>
+             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-28 bg-earth-cream relative border-t border-sand/20 bg-noise">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <span className="inline-flex items-center rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-widest bg-fern/10 text-fern-dark mb-4 border border-fern/20">
+              Common Questions
+            </span>
+            <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-walnut-dark mb-4">Frequently Asked Questions</h2>
+            <p className="text-walnut/60 font-semibold text-lg">Everything you need to know about the OutreachOS engine.</p>
+          </div>
+          <div className="space-y-4 max-w-3xl mx-auto">
+            {FAQ_ITEMS.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div key={idx} className="bg-white rounded-2xl border border-sand/35 shadow-sm overflow-hidden transition-all duration-300 hover:border-sand-dark/40">
+                  <button
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="w-full text-left px-6 py-5 flex items-center justify-between text-walnut-dark font-bold text-base hover:text-fern transition-colors"
+                  >
+                    <span>{item.q}</span>
+                    <motion.div
+                      animate={{ rotate: isOpen ? 180 : 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="text-walnut/45"
+                    >
+                      <ChevronDown size={20} />
+                    </motion.div>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: 'easeInOut' }}
+                      >
+                        <div className="px-6 pb-6 pt-1 text-sm leading-relaxed text-walnut/70 font-medium border-t border-sand/15">
+                          {item.a}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 9. CTA */}
+      <section className="py-40 bg-sand-light relative overflow-hidden bg-noise">
+        <div className="absolute inset-0 bg-gradient-to-b from-earth-cream to-sand-light/50 pointer-events-none"></div>
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+          <h2 className="text-5xl md:text-6xl font-extrabold tracking-tight mb-8 text-walnut-dark">Fill your pipeline today.</h2>
+          <p className="text-xl text-walnut/70 font-semibold mb-12 max-w-2xl mx-auto">Join the hyper-growth teams who have completely abstracted their top-of-funnel outbound motion to our AI.</p>
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
+             <Link 
+               to="/demo" 
+               className="inline-flex justify-center items-center px-10 py-5 text-lg font-bold rounded-2xl text-white bg-fern hover:bg-fern-dark transition-all duration-300 hover:scale-102 shadow-2xl border border-fern/10"
+               id="footer-cta-demo"
+             >
+               See the AI in action
+             </Link>
+             <Link 
+               to="/contact" 
+               className="inline-flex justify-center items-center px-10 py-5 text-lg font-bold rounded-2xl text-walnut bg-white border border-sand hover:border-walnut transition-all duration-300 shadow-sm"
+               id="footer-cta-sales"
+             >
+               Talk to Sales
+             </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
