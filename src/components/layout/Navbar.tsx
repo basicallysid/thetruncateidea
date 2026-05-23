@@ -97,29 +97,30 @@ export default function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 bg-earth-cream/97 backdrop-blur-xl pt-28 px-8 md:hidden flex flex-col"
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-40 bg-earth-cream/97 backdrop-blur-xl pt-24 px-6 md:hidden flex flex-col"
           >
-            <nav className="flex flex-col gap-3 text-center">
+            <nav className="flex flex-col gap-2 text-center">
               {navLinks.map((link, i) => (
                 <motion.div
                   key={link.to}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.08 }}
+                  transition={{ delay: i * 0.06, duration: 0.3 }}
                 >
                   <Link
                     to={link.to}
-                    className="block text-2xl font-bold text-walnut hover:text-fern transition-colors py-3 border-b border-sand/30"
+                    className="block text-xl font-bold text-walnut hover:text-fern transition-colors py-4 border-b border-sand/30 min-h-[52px] flex items-center justify-center"
                   >
                     {link.label}
                   </Link>
                 </motion.div>
               ))}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
-                className="mt-8"
+                transition={{ delay: 0.2, duration: 0.3 }}
+                className="mt-6"
               >
                 <Link
                   to="/demo"

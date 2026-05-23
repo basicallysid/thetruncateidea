@@ -99,16 +99,16 @@ export default function Demo() {
   const isComplete = currentProspectIndex >= PROSPECTS.length;
 
   return (
-    <div className="min-h-screen bg-earth-cream pt-36 pb-32 bg-noise">
+    <div className="min-h-screen bg-earth-cream pt-24 sm:pt-36 pb-20 sm:pb-32 bg-noise">
       <SeoHead title="Live Demo" description="See OutreachOS in action — watch our AI find prospects, write outreach, and book meetings in real time." path="/demo" />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="mb-12 text-center md:text-left">
-          <span className="inline-flex items-center rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-widest bg-fern/10 text-fern-dark mb-6 border border-fern/20 shadow-sm">
+        <div className="mb-10 sm:mb-12 text-center md:text-left">
+          <span className="inline-flex items-center rounded-full px-3 sm:px-4 py-1 sm:py-1.5 text-[10px] sm:text-xs font-bold uppercase tracking-widest bg-fern/10 text-fern-dark mb-4 sm:mb-6 border border-fern/20 shadow-sm">
             <Activity size={12} className="mr-2 text-fern" /> Live Simulation
           </span>
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-walnut-dark">The pipeline in action.</h1>
-          <p className="text-walnut/60 mt-4 text-lg font-semibold max-w-2xl">Watch how we move prospects from signal to booked meeting — across LinkedIn, email, and calendar. All managed on our end.</p>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-walnut-dark">The pipeline in action.</h1>
+          <p className="text-walnut/60 mt-3 sm:mt-4 text-base sm:text-lg font-semibold max-w-2xl">Watch how we move prospects from signal to booked meeting — across LinkedIn, email, and calendar. All managed on our end.</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -189,19 +189,19 @@ export default function Demo() {
           </div>
 
           {/* Right: Activity Visualizer */}
-          <div className="lg:col-span-2 relative flex flex-col h-[630px] bg-white border border-sand/30 rounded-[32px] overflow-hidden shadow-sm">
+          <div className="lg:col-span-2 relative flex flex-col h-[480px] sm:h-[630px] bg-white border border-sand/30 rounded-[24px] sm:rounded-[32px] overflow-hidden shadow-sm">
              {/* Browser chrome */}
-             <div className="flex items-center gap-2 px-6 py-4 bg-sand-light/40 border-b border-sand/20 flex-shrink-0">
-               <div className="w-3 h-3 rounded-full bg-red-400/80" />
-               <div className="w-3 h-3 rounded-full bg-yellow-400/80" />
-               <div className="w-3 h-3 rounded-full bg-green-400/80" />
-               <div className="ml-4 bg-white/70 border border-sand/20 rounded-lg px-4 py-1 text-[11px] font-mono text-walnut/50 w-72 truncate">
+             <div className="flex items-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-3 sm:py-4 bg-sand-light/40 border-b border-sand/20 flex-shrink-0">
+               <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-red-400/80" />
+               <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-yellow-400/80" />
+               <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-green-400/80" />
+               <div className="ml-2 sm:ml-4 bg-white/70 border border-sand/20 rounded-lg px-3 sm:px-4 py-1 text-[10px] sm:text-[11px] font-mono text-walnut/50 w-48 sm:w-72 truncate">
                  https://app.thetruncateidea.com/pipeline
                </div>
              </div>
 
              {/* Simulator Canvas */}
-             <div className="flex-1 relative flex items-center justify-center p-8 bg-[radial-gradient(#FAF7F2_1.5px,transparent_1.5px)] [background-size:20px_20px] bg-sand-light/10">
+             <div className="flex-1 relative flex items-center justify-center p-4 sm:p-8 bg-[radial-gradient(#FAF7F2_1.5px,transparent_1.5px)] [background-size:20px_20px] bg-sand-light/10">
                <AnimatePresence mode="wait">
                  {!isComplete && STAGES[currentStageIndex] ? (
                    <motion.div

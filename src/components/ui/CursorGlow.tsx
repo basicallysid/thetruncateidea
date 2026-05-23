@@ -1,16 +1,18 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'motion/react';
 
 export default function CursorGlow() {
-  const isDesktop = useRef(false);
+  const [isDesktop, setIsDesktop] = useState(false);
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
   const springX = useSpring(mouseX, { stiffness: 100, damping: 30 });
   const springY = useSpring(mouseY, { stiffness: 100, damping: 30 });
 
   useEffect(() => {
-    isDesktop.current = window.matchMedia('(pointer: fine)').matches;
-    if (!isDesktop.current) return;
+    const fine = window.matchMedia('(pointer: fine)').matches;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setIsDesktop(fine && !reduced);
+    if (!fine || reduced) return;
 
     const move = (e: MouseEvent) => {
       mouseX.set(e.clientX);
@@ -20,7 +22,7 @@ export default function CursorGlow() {
     return () => window.removeEventListener('mousemove', move);
   }, [mouseX, mouseY]);
 
-  if (!isDesktop.current) return null;
+  if (!isDesktop) return null;
 
   return (
     <motion.div

@@ -4,7 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 
 export default function Privacy() {
   return (
-    <div className="min-h-screen bg-earth-cream pt-36 pb-32">
+    <div className="min-h-screen bg-earth-cream pt-24 sm:pt-36 pb-20 sm:pb-32">
       <SeoHead title="Privacy Policy" description="OutreachOS privacy policy." path="/privacy" />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <Link to="/" className="inline-flex items-center gap-2 text-sm font-bold text-fern hover:text-fern-dark transition-colors mb-10">

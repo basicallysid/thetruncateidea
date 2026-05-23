@@ -57,25 +57,25 @@ const CORE_CAPABILITIES = [
 
 export default function Capabilities() {
   return (
-    <div className="min-h-screen bg-earth-cream pt-36 pb-32 bg-noise">
+    <div className="min-h-screen bg-earth-cream pt-24 sm:pt-36 pb-20 sm:pb-32 bg-noise">
       <SeoHead title="Capabilities" description="See how our done-for-you AI outbound service handles prospecting, outreach, deliverability, and booking." path="/capabilities" />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="mb-24 text-center max-w-3xl mx-auto">
-          <span className="inline-flex items-center rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-widest bg-fern/10 text-fern-dark mb-6 border border-fern/20 shadow-sm">
+        <div className="mb-16 sm:mb-24 text-center max-w-3xl mx-auto">
+          <span className="inline-flex items-center rounded-full px-3 sm:px-4 py-1 sm:py-1.5 text-[10px] sm:text-xs font-bold uppercase tracking-widest bg-fern/10 text-fern-dark mb-4 sm:mb-6 border border-fern/20 shadow-sm">
             <Layers size={12} className="mr-2 text-fern" /> Full-Service Outreach
           </span>
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-walnut-dark mb-6">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-walnut-dark mb-4 sm:mb-6">
             What we manage <span className="text-fern italic font-serif">for your pipeline.</span>
           </h1>
-          <p className="text-walnut/60 text-lg font-semibold leading-relaxed">
+          <p className="text-walnut/60 text-base sm:text-lg font-semibold leading-relaxed">
             From finding the right prospects to booking meetings on your calendar — we handle the whole chain. You just close.
           </p>
         </div>
 
         {/* Capabilities Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 mb-16 sm:mb-24">
           {CORE_CAPABILITIES.map((cap, idx) => (
             <motion.div 
               initial={{ opacity: 0, y: 24 }}
@@ -83,7 +83,7 @@ export default function Capabilities() {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
               key={idx} 
-              className="bg-white rounded-[32px] p-10 border border-sand/30 shadow-sm flex flex-col group hover:shadow-lg transition-all duration-500 hover:-translate-y-1"
+              className="bg-white rounded-[24px] sm:rounded-[32px] p-6 sm:p-10 border border-sand/30 shadow-sm flex flex-col group hover:shadow-lg transition-all duration-500 hover:-translate-y-1"
             >
               <div className="flex justify-between items-start mb-6">
                 <div>
@@ -119,16 +119,16 @@ export default function Capabilities() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="bg-earth-deep text-white rounded-[32px] p-16 text-center max-w-4xl mx-auto shadow-2xl relative overflow-hidden border border-walnut/40"
+          className="bg-earth-deep text-white rounded-[24px] sm:rounded-[32px] p-8 sm:p-16 text-center max-w-4xl mx-auto shadow-2xl relative overflow-hidden border border-walnut/40"
         >
           <div className="absolute top-0 right-0 w-64 h-64 bg-fern/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4"></div>
-          <span className="inline-flex items-center rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-widest bg-fern/10 text-fern-dark mb-6 border border-fern/20 shadow-sm relative z-10">
+          <span className="inline-flex items-center rounded-full px-3 sm:px-4 py-1 sm:py-1.5 text-[10px] sm:text-xs font-bold uppercase tracking-widest bg-fern/10 text-fern-dark mb-4 sm:mb-6 border border-fern/20 shadow-sm relative z-10">
             <Zap size={12} className="mr-2 text-fern fill-fern" /> Start today
           </span>
-          <h2 className="text-4xl font-extrabold tracking-tight mb-4 relative z-10">Let's build your pipeline</h2>
-          <p className="text-sand-light/60 text-base font-medium mb-8 max-w-lg mx-auto relative z-10">One 20-minute call to get started. Month-to-month, cancel anytime.</p>
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3 sm:mb-4 relative z-10">Let's build your pipeline</h2>
+          <p className="text-sand-light/60 text-sm sm:text-base font-medium mb-6 sm:mb-8 max-w-lg mx-auto relative z-10">One 20-minute call to get started. Month-to-month, cancel anytime.</p>
           <MagneticButton strength={0.3}>
-            <Link to="/contact" className="inline-flex justify-center items-center px-10 py-5 text-base font-bold rounded-2xl text-earth-deep bg-white hover:bg-sand-light transition-all duration-300 shadow-xl relative z-10">
+            <Link to="/contact" className="inline-flex justify-center items-center px-8 sm:px-10 py-4 sm:py-5 text-sm sm:text-base font-bold rounded-2xl text-earth-deep bg-white hover:bg-sand-light transition-all duration-300 shadow-xl relative z-10">
               Talk to us <ArrowRight size={16} className="ml-2"/>
             </Link>
           </MagneticButton>

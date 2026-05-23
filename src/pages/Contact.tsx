@@ -43,28 +43,28 @@ export default function Contact() {
   const isValid = form.name && form.email && form.company;
 
   return (
-    <div className="min-h-screen bg-earth-cream pt-28 pb-24 bg-noise">
+    <div className="min-h-screen bg-earth-cream pt-24 sm:pt-28 pb-20 sm:pb-24 bg-noise">
       <SeoHead title="Contact" description="Tell us about your company and ICP. We'll schedule a 20-minute call and start building your pipeline." path="/contact" />
-      <div className="fixed top-0 left-0 w-[60vw] h-[60vh] bg-fern/6 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none -z-10" />
-      <div className="fixed bottom-0 right-0 w-[50vw] h-[50vh] bg-sand/20 rounded-full blur-3xl translate-x-1/4 translate-y-1/4 pointer-events-none -z-10" />
+      <div className="fixed top-0 left-0 w-[60vw] h-[60vh] bg-fern/6 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none -z-10 hidden sm:block" />
+      <div className="fixed bottom-0 right-0 w-[50vw] h-[50vh] bg-sand/20 rounded-full blur-3xl translate-x-1/4 translate-y-1/4 pointer-events-none -z-10 hidden sm:block" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
         >
-          <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-walnut-dark mb-4">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-walnut-dark mb-3 sm:mb-4">
             Get your first meetings.<br />
             <span className="text-fern font-normal italic font-serif">In about a week.</span>
           </h1>
-          <p className="text-xl text-walnut/60 font-medium max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-xl text-walnut/60 font-medium max-w-2xl mx-auto leading-relaxed">
             Tell us about your company and ICP. We'll schedule a 20-minute call and start building your pipeline.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 sm:gap-10 items-start">
           {/* LEFT — Trust & Process */}
           <motion.div
             initial={{ opacity: 0, x: -24 }}
@@ -157,7 +157,7 @@ export default function Contact() {
                     noValidate
                   >
                     <div>
-                  <h2 className="text-2xl font-extrabold text-walnut-dark tracking-tight mb-1">Talk to us</h2>
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-walnut-dark tracking-tight mb-1">Talk to us</h2>
                   <p className="text-sm font-medium text-walnut/60">Tell us about your company and ICP. We'll let you know if we're a fit.</p>
                     </div>
 

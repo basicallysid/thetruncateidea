@@ -27,17 +27,20 @@ export default function MagneticButton({
   disabled = false,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const isTouch = useRef(false);
 
   const handleMouse = (e: MouseEvent<HTMLDivElement>) => {
-    if (!ref.current) return;
+    if (isTouch.current || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     const x = (e.clientX - rect.left - rect.width / 2) * strength;
     const y = (e.clientY - rect.top - rect.height / 2) * strength;
     ref.current.style.transform = `translate(${x}px, ${y}px)`;
   };
 
+  const handleTouchStart = () => { isTouch.current = true; };
   const handleReset = () => {
     if (!ref.current) return;
+    isTouch.current = false;
     ref.current.style.transform = 'translate(0px, 0px)';
   };
 
@@ -46,6 +49,7 @@ export default function MagneticButton({
       ref={ref}
       onMouseMove={handleMouse}
       onMouseLeave={handleReset}
+      onTouchStart={handleTouchStart}
       className="inline-block transition-transform duration-200 ease-out will-change-transform"
     >
       <motion.div
@@ -61,7 +65,7 @@ export default function MagneticButton({
 
   if (as === 'button') {
     return (
-      <button type={type} onClick={onClick} id={id} disabled={disabled} className="p-0 bg-none border-none cursor-pointer">
+      <button type={type} onClick={onClick} id={id} disabled={disabled} className="p-0 bg-none border-none cursor-pointer touch-action-manipulation">
         {content}
       </button>
     );

@@ -6,16 +6,24 @@ export default function SplineHero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    setIsMobile(window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768);
+  }, []);
 
   useEffect(() => {
     let active = true;
     let splineApp: any = null;
 
     const initSpline = async () => {
-      if (!canvasRef.current) return;
+      if (!canvasRef.current || isMobile) return;
       try {
         splineApp = new Application(canvasRef.current);
         await splineApp.load('/scene.splinecode');
+        // Lock camera position — prevent scroll/drag from moving the bot
+        if (splineApp.setZoom) splineApp.setZoom(1);
+        if (splineApp.setSize) splineApp.setSize(400, 400);
         if (active) setIsLoading(false);
       } catch (err) {
         console.error('Spline load error:', err);
@@ -23,14 +31,31 @@ export default function SplineHero() {
       }
     };
 
-    initSpline();
+    if (!isMobile) initSpline();
     return () => {
       active = false;
       if (splineApp && typeof splineApp.dispose === 'function') {
         try { splineApp.dispose(); } catch (e) { /* noop */ }
       }
     };
-  }, []);
+  }, [isMobile]);
+
+  if (isMobile) {
+    return (
+      <div className="w-full h-full relative overflow-hidden bg-gradient-to-br from-fern/5 to-sand-light rounded-[28px] flex items-center justify-center">
+        <div className="text-center p-8">
+          <div className="w-24 h-24 mx-auto mb-4 rounded-2xl bg-fern/10 border border-fern/20 flex items-center justify-center">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#5A7B55" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 6v6l4 2" />
+            </svg>
+          </div>
+          <p className="text-walnut-dark font-bold text-lg tracking-tight">AI Pipeline Engine</p>
+          <p className="text-walnut/50 text-sm font-medium mt-1 max-w-xs mx-auto">Fully managed outbound that runs on our end — you just close.</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full h-full relative overflow-hidden">
@@ -64,7 +89,7 @@ export default function SplineHero() {
       <canvas
         ref={canvasRef}
         id="canvas3d"
-        className="w-full h-full absolute inset-0 block touch-none outline-none select-none transition-opacity duration-1000 cursor-grab active:cursor-grabbing z-10 pointer-events-auto scale-[1.15] translate-x-[18%]"
+        className="w-full h-full absolute inset-0 block touch-none outline-none select-none transition-opacity duration-1000 z-10 pointer-events-none lg:scale-[1.1] lg:translate-x-[12%]"
         style={{ opacity: isLoading ? 0 : 1 }}
       />
     </div>
