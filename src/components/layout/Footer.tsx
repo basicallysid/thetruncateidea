@@ -8,9 +8,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="md:col-span-2">
             <Link to="/" className="flex items-center gap-2.5 mb-5 group w-fit">
-              <div className="w-9 h-9 bg-walnut rounded-xl flex items-center justify-center">
-                <div className="w-3.5 h-3.5 bg-fern rounded-sm" />
-              </div>
+              <img src="/logo.png" alt="TheTruncateIdea" className="w-9 h-9 rounded-xl" />
               <span className="font-bold text-lg tracking-tight text-earth-cream">
                 TheTruncateIdea
               </span>

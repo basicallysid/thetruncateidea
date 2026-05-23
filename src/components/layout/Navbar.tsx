@@ -42,9 +42,7 @@ export default function Navbar() {
 
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2.5 group" id="nav-logo">
-              <div className="w-8 h-8 bg-walnut rounded-xl flex items-center justify-center shadow-sm group-hover:bg-walnut-dark transition-colors duration-200">
-                <div className="w-3 h-3 bg-fern rounded-sm" />
-              </div>
+              <img src="/logo.png" alt="TheTruncateIdea" className="w-8 h-8 rounded-xl" />
               <span className="font-bold text-base tracking-tight text-earth-deep">
                 TheTruncateIdea
               </span>

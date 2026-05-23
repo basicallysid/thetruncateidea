@@ -21,7 +21,7 @@ export default function Privacy() {
           <h2 className="text-lg font-bold text-walnut-dark">Data Security</h2>
           <p>We implement industry-standard security measures to protect your information. Contact us for details about our security practices.</p>
           <h2 className="text-lg font-bold text-walnut-dark">Contact</h2>
-          <p>Questions? Reach us at <span className="text-fern font-medium">privacy@outreachos.com</span>.</p>
+          <p>Questions? Reach us at <span className="text-fern font-medium">thetruncateidea@gmail.com</span>.</p>
         </div>
       </div>
     </div>
