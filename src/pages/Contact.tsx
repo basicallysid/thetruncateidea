@@ -43,7 +43,7 @@ export default function Contact() {
   const isValid = form.name && form.email && form.company;
 
   return (
-    <div className="min-h-screen bg-earth-cream pt-24 sm:pt-28 pb-20 sm:pb-24 bg-noise">
+    <div className="min-h-screen bg-earth-cream pt-20 sm:pt-28 pb-16 sm:pb-24 bg-noise">
       <SeoHead title="Contact" description="Tell us about your company and ICP. We'll schedule a 20-minute call and start building your pipeline." path="/contact" />
       <div className="fixed top-0 left-0 w-[60vw] h-[60vh] bg-fern/6 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none -z-10 hidden sm:block" />
       <div className="fixed bottom-0 right-0 w-[50vw] h-[50vh] bg-sand/20 rounded-full blur-3xl translate-x-1/4 translate-y-1/4 pointer-events-none -z-10 hidden sm:block" />

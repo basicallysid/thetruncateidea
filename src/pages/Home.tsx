@@ -20,7 +20,7 @@ export default function Home() {
         path="/"
       />
       {/* Hero — 2-column grid, robot boxed on right */}
-      <section className="relative pt-24 sm:pt-28 lg:pt-44 pb-16 sm:pb-20 lg:pb-28 flex items-center overflow-hidden">
+      <section className="relative pt-20 sm:pt-28 lg:pt-44 pb-12 sm:pb-20 lg:pb-28 flex items-center overflow-hidden">
         <motion.div
           className="absolute top-[-10%] left-[-8%] w-[45%] h-[45%] bg-fern/8 rounded-full blur-3xl pointer-events-none hidden sm:block"
           animate={{ x: [0, 20, 0], y: [0, -20, 0] }}
@@ -44,7 +44,7 @@ export default function Home() {
               <span className="inline-flex items-center rounded-full px-3 sm:px-4 py-1 sm:py-1.5 text-[10px] sm:text-xs font-bold uppercase tracking-widest bg-fern/10 text-fern-dark border border-fern/20 backdrop-blur-sm">
                 <Zap size={12} className="mr-1.5 sm:mr-2 text-fern fill-fern" /> AI That Books Meetings
               </span>
-              <h1 className="text-[2.5rem] sm:text-5xl md:text-6xl lg:text-[72px] font-extrabold tracking-tight text-walnut-dark leading-[1.0] md:leading-[0.95] drop-shadow-sm">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[72px] font-extrabold tracking-tight text-walnut-dark leading-[1.0] md:leading-[0.95] drop-shadow-sm">
                 OutreachOS
               </h1>
               <p className="text-lg sm:text-xl md:text-2xl font-bold text-walnut/50 tracking-tight">
@@ -72,7 +72,7 @@ export default function Home() {
                   </Link>
                 </MagneticButton>
               </div>
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] sm:text-xs font-semibold text-walnut/40 pt-1">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-xs font-semibold text-walnut/40 pt-1">
                 <span className="flex items-center gap-1.5"><CheckCircle2 size={12} className="text-fern flex-shrink-0" /> We do the work</span>
                 <span className="flex items-center gap-1.5"><CheckCircle2 size={12} className="text-fern flex-shrink-0" /> AI-managed outreach</span>
                 <span className="flex items-center gap-1.5"><CheckCircle2 size={12} className="text-fern flex-shrink-0" /> Month-to-month</span>
@@ -84,7 +84,7 @@ export default function Home() {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1.2, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-7 w-full h-[260px] sm:h-[420px] lg:h-[540px] relative rounded-[20px] sm:rounded-[28px] overflow-hidden"
+              className="lg:col-span-7 w-full h-[280px] sm:h-[420px] lg:h-[540px] relative rounded-[20px] sm:rounded-[28px] overflow-hidden"
             >
               <SplineHero />
             </motion.div>
@@ -93,9 +93,9 @@ export default function Home() {
       </section>
 
       {/* Pipeline: 4 steps — no cards, just content */}
-      <section className="py-20 sm:py-28 bg-sand-light/30 border-t border-sand/20">
+      <section className="py-16 sm:py-28 bg-sand-light/30 border-t border-sand/20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14 sm:mb-20 max-w-2xl mx-auto">
+          <div className="text-center mb-12 sm:mb-20 max-w-2xl mx-auto">
             <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest bg-fern/10 text-fern-dark px-3 sm:px-4 py-1 sm:py-1.5 rounded-full border border-fern/20">The Pipeline</span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-walnut-dark mt-5 sm:mt-6 mb-3 sm:mb-4">From prospect to booked meeting.</h2>
             <p className="text-walnut/70 text-base sm:text-lg font-medium">Four stages. Every step runs on our end — you just see the results on your calendar.</p>
@@ -242,7 +242,7 @@ export default function Home() {
       </section>
 
       {/* Bento Grid — What We Handle */}
-      <section className="py-20 sm:py-28 bg-earth-cream">
+      <section className="py-16 sm:py-28 bg-earth-cream">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 sm:mb-16 max-w-2xl mx-auto">
             <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest bg-fern/10 text-fern-dark px-3 sm:px-4 py-1 sm:py-1.5 rounded-full border border-fern/20">What's Included</span>
@@ -250,7 +250,7 @@ export default function Home() {
             <p className="text-walnut/70 text-base sm:text-lg font-medium">We build and manage your entire outbound motion. Zero work on your end.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {/* Prospecting — spans 2 cols, tall */}
             <motion.div
               initial={{ opacity: 0, y: 30, scale: 0.97 }}
@@ -343,7 +343,7 @@ export default function Home() {
       </section>
 
       {/* Comparison */}
-      <section className="py-20 sm:py-28 bg-sand-light/30 border-t border-sand/20">
+      <section className="py-16 sm:py-28 bg-sand-light/30 border-t border-sand/20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 sm:mb-16 max-w-2xl mx-auto">
             <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest bg-fern/10 text-fern-dark px-3 sm:px-4 py-1 sm:py-1.5 rounded-full border border-fern/20">Why Outsourcing?</span>
@@ -351,7 +351,7 @@ export default function Home() {
             <p className="text-walnut/70 text-base sm:text-lg font-medium">DIY platforms sell you software and hope you figure it out. We sell you a pipeline that runs.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <motion.div
                initial={{ opacity: 0, x: -40, scale: 0.96 }}
                whileInView={{ opacity: 1, x: 0, scale: 1 }}

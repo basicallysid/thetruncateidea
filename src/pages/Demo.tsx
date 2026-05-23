@@ -99,7 +99,7 @@ export default function Demo() {
   const isComplete = currentProspectIndex >= PROSPECTS.length;
 
   return (
-    <div className="min-h-screen bg-earth-cream pt-24 sm:pt-36 pb-20 sm:pb-32 bg-noise">
+    <div className="min-h-screen bg-earth-cream pt-20 sm:pt-36 pb-16 sm:pb-32 bg-noise">
       <SeoHead title="Live Demo" description="See OutreachOS in action — watch our AI find prospects, write outreach, and book meetings in real time." path="/demo" />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -189,7 +189,7 @@ export default function Demo() {
           </div>
 
           {/* Right: Activity Visualizer */}
-          <div className="lg:col-span-2 relative flex flex-col h-[480px] sm:h-[630px] bg-white border border-sand/30 rounded-[24px] sm:rounded-[32px] overflow-hidden shadow-sm">
+          <div className="lg:col-span-2 relative flex flex-col h-[500px] sm:h-[630px] bg-white border border-sand/30 rounded-[24px] sm:rounded-[32px] overflow-hidden shadow-sm">
              {/* Browser chrome */}
              <div className="flex items-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-3 sm:py-4 bg-sand-light/40 border-b border-sand/20 flex-shrink-0">
                <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-red-400/80" />

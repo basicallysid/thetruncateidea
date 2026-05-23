@@ -57,7 +57,7 @@ const CORE_CAPABILITIES = [
 
 export default function Capabilities() {
   return (
-    <div className="min-h-screen bg-earth-cream pt-24 sm:pt-36 pb-20 sm:pb-32 bg-noise">
+    <div className="min-h-screen bg-earth-cream pt-20 sm:pt-36 pb-16 sm:pb-32 bg-noise">
       <SeoHead title="Capabilities" description="See how our done-for-you AI outbound service handles prospecting, outreach, deliverability, and booking." path="/capabilities" />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
